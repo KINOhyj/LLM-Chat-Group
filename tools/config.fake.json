@@ -1,0 +1,39 @@
+{
+  "_readme": "配合 tools/fake_openai_server.py 使用的配置：不需要任何真实 API Key，就能验证完整调用链路。",
+
+  "host_name": "Host",
+  "deny_words": "无需回答",
+  "max_rounds": 3,
+  "max_history": 60,
+  "reply_timeout": 30,
+  "use_color": true,
+
+  "auto_chat": true,
+  "idle_interval": 5,
+  "idle_max_rounds": 2,
+  "idle_backoff": 2,
+  "idle_max_interval": 20,
+
+  "members": [
+    {
+      "_comment": "假服务里这个角色一定会发言",
+      "name": "小深",
+      "kind": "openai",
+      "base_url": "http://127.0.0.1:8321/v1",
+      "model": "fake-chat",
+      "api_key": "fake-key",
+      "color": "cyan",
+      "persona": "沉稳的技术派。"
+    },
+    {
+      "_comment": "假服务里这个角色一定返回 deny_words，用来验证「不发言」分支",
+      "name": "小智",
+      "kind": "openai",
+      "base_url": "http://127.0.0.1:8321/v1",
+      "model": "fake-chat",
+      "api_key": "fake-key",
+      "color": "bright_blue",
+      "persona": "爱抬杠的质疑派。"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "_readme": "把这份文件复制成 config.json 再改。api_key 支持 ${环境变量名} 或 env:环境变量名，建议写进 .env 而不是直接填在这里。persona 决定成员的说话风格，也影响他愿不愿意主动开口——写得越具体（比如「只关心性能问题，别的话题一律不插嘴」），行为越可控。",
+
+  "host_name": "KINO",
+  "deny_words": "无需回答",
+  "max_rounds": 3,
+  "max_history": 60,
+  "reply_timeout": 90,
+  "use_color": true,
+
+  "_auto_chat_comment": "成员自发发言：群聊安静 idle_interval 秒后，成员可以自己找话题，不需要你先开口。会烧 token，所以有三道刹车：max_rounds 限每波轮数、idle_max_rounds 限总波数、idle_backoff 让话题自然冷却。不想要就把 auto_chat 改成 false。",
+  "auto_chat": true,
+  "idle_interval": 20,
+  "idle_max_rounds": 2,
+  "idle_backoff": 2,
+  "idle_max_interval": 300,
+
+  "members": [
+    {
+      "_comment": "DeepSeek-v4.1-flash",
+      "name": "DeepSeek",
+      "kind": "openai",
+      "base_url": "https://api.deepseek.com",
+      "model": "deepseek-v4-flash",
+      "api_key": "${DEEPSEEK_API_KEY}",
+      "color": "cyan",
+      "max_tokens": 200
+    },
+    {
+      "_comment": "智谱清言",
+      "name": "GLM",
+      "kind": "openai",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+      "model": "glm-5.3-flash",
+      "api_key": "${GLM_API_KEY}",
+      "color": "bright_blue",
+      "max_tokens": 200
+    },
+    {
+      "_comment": "通义千问",
+      "name": "千问",
+      "kind": "openai",
+      "base_url": "https://ws-uhd9j4c3ng4uejt4.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "model": "qwen3.8-flash",
+      "api_key": "${QWEN_API_KEY}",
+      "color": "magenta",
+      "max_tokens": 200
+    },
+    {
+      "_comment": "KIMI",
+      "name": "kimi",
+      "kind": "openai",
+      "base_url": "https://api.moonshot.cn/v1",
+      "model": "kimi-k3",
+      "api_key": "${KIMI_API_KEY}",
+      "color": "red",
+      "max_tokens": 200
+    },
+    {
+      "_comment": "MIMO",
+      "name": "mimo",
+      "kind": "openai",
+      "base_url": "https://api.xiaomimimo.com/v1",
+      "model": "mimo-v2.6-flash",
+      "api_key": "${MIMO_API_KEY}",
+      "color": "blue",
+      "max_tokens": 200
+    }
+  ]
+}
